@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Something</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #a8d8ea;
+            --secondary: #caf0f8;
+            --accent: #90e0ef;
+            --text: #2b2d42;
+            --background: #f8f9fa;
+            --card: #ffffff;
+            --shadow: rgba(100, 100, 111, 0.2);
+            --heart: #ff6b6b;
+        }
+
+        .dark-mode {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #3498db;
+            --text: #ecf0f1;
+            --background: #1a2530;
+            --card: #243342;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --heart: #ff8787;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background-color: var(--card);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px var(--shadow);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            background-color: var(--accent);
+            opacity: 0.3;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .bubble-1 {
+            width: 80px;
+            height: 80px;
+            top: -30px;
+            left: -30px;
+        }
+
+        .bubble-2 {
+            width: 60px;
+            height: 60px;
+            bottom: 20px;
+            right: -20px;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            color: var(--accent);
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: bounce 2s infinite;
+        }
+
+        .intro-text {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: var(--text);
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: var(--secondary);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            z-index: 2;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg);
+        }
+
+        .message {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: var(--secondary);
+            border-radius: 15px;
+            text-align: left;
+            display: none;
+        }
+
+        .letter {
+            font-family: 'Georgia', serif;
+            background-color: var(--card);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid var(--accent);
+            margin: 20px 0;
+            text-align: left;
+            line-height: 1.6;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .letter:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            border-width: 0 20px 20px 0;
+            border-style: solid;
+            border-color: var(--secondary) var(--background) transparent transparent;
+            border-radius: 0 0 0 10px;
+        }
+
+        .music-control {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .hearts {
+            position: absolute;
+            font-size: 20px;
+            color: var(--heart);
+            opacity: 0;
+            z-index: 2;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .visible {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--text);
+            opacity: 0.7;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes heartAnimation {
+            0% { transform: translateY(0) scale(0.8); opacity: 1; }
+            100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: 0.15em solid var(--accent);
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: 0.05em;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--accent); }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .btn-container {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="bubble bubble-1"></div>
+        <div class="bubble bubble-2"></div>
+        
+        <button class="theme-toggle" id="themeToggle">
+            <i class="fas fa-moon"></i>
+        </button>
+        
+        <div class="content" id="welcomeScreen">
+            <h1>Hi mate! <i class="fas fa-heart" style="color: var(--heart);"></i></h1>
+            <p class="intro-text">Do you know why I created this website?</p>
+            <div class="btn-container">
+                <button id="knowBtn"><i class="fas fa-smile"></i> I know</button>
+                <button id="notKnowBtn"><i class="fas fa-question"></i> Not really</button>
+            </div>
+        </div>
+
+        <div class="content hidden" id="responseScreen">
+            <h2 class="fade-in">yeah, cause u ^^</h2>
+            <p class="fade-in">please read this <i class="fas fa-hand-point-down" style="animation: float 2s infinite;"></i></p>
+            
+            <div class="music-control">
+                <button id="playBtn"><i class="fas fa-play"></i> Putar Musik</button>
+                <button id="pauseBtn"><i class="fas fa-pause"></i> Jeda Musik</button>
+            </div>
+            
+            <audio id="bgMusic">
+                <!-- Karena hak cipta, kita menggunakan musik gratis -->
+                <source src="https://cdn.pixabay.com/download/audio/2022/01/18/audio_345cdf3f5f.mp3?filename=soft-sweet-romantic-background-music-6446.mp3" type="audio/mpeg">
+                Browser Anda tidak mendukung elemen audio.
+            </audio>
+            
+            <div class="letter" id="letter">
+                <p id="letterText">apa kabar? we didn't talk and message for some time.. I don't think it should be like this.</p>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button id="nextBtn"><i class="fas fa-arrow-right"></i> Next</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            Made with <i class="fas fa-heart" style="color: var(--heart);"></i> for you
+        </div>
+    </div>
+
+    <script>
+        // Elemen DOM
+        const themeToggle = document.getElementById('themeToggle');
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const responseScreen = document.getElementById('responseScreen');
+        const knowBtn = document.getElementById('knowBtn');
+        const notKnowBtn = document.getElementById('notKnowBtn');
+        const letterText = document.getElementById('letterText');
+        const nextBtn = document.getElementById('nextBtn');
+        const bgMusic = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const container = document.querySelector('.container');
+        
+        // Daftar pesan
+        const messages = [
+            "apa kabar? we didn't talk and message for some time.. I don't think it should be like this.",
+            "I don't want you to be mad because I sent this, and said this... but..",
+            "what do you think?",
+            "about me...?",
+            "I know you are busy chasing grades for your dreams, me too.. but I hope we will always talk and be closer than before. Let's try walking together, chasing dreams together.. if I fulfill your promise that day, will you keep your promise?",
+            "syitt malu.. T.T gue gabuttt, maaf."
+        ];
+        
+        let currentMessageIndex = 0;
+        
+        // Fungsi untuk membuat efek hati
+        function createHearts() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'hearts';
+                    heart.innerHTML = '<i class="fas fa-heart"></i>';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animation = `heartAnimation ${1 + Math.random() * 2}s ease-out forwards`;
+                    document.body.appendChild(heart);
+                    
+                    // Hapus elemen setelah animasi selesai
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 3000);
+                }, i * 200);
+            }
+        }
+        
+        // Toggle tema gelap/terang
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+            
+            // Simpan preferensi tema
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        });
+        
+        // Terapkan preferensi tema yang disimpan
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        
+        // Tombol "I know"
+        knowBtn.addEventListener('click', () => {
+            createHearts();
+            setTimeout(showResponse, 1000);
+        });
+        
+        // Tombol "Not really"
+        notKnowBtn.addEventListener('click', () => {
+            createHearts();
+            setTimeout(showResponse, 1000);
+        });
+        
+        // Tombol putar musik
+        playBtn.addEventListener('click', () => {
+            bgMusic.play();
+        });
+        
+        // Tombol jeda musik
+        pauseBtn.addEventListener('click', () => {
+            bgMusic.pause();
+        });
+        
+        // Tombol "Next" untuk pesan
+        nextBtn.addEventListener('click', () => {
+            currentMessageIndex++;
+            
+            if (currentMessageIndex < messages.length) {
+                // Hapus efek typewriter jika ada
+                letterText.classList.remove('typewriter');
+                void letterText.offsetWidth; // Trigger reflow
+                
+                letterText.textContent = messages[currentMessageIndex];
+                
+                // Animasi untuk pesan "about me"
+                if (currentMessageIndex === 3) {
+                    setTimeout(() => {
+                        letterText.classList.add('typewriter');
+                    }, 100);
+                }
+                
+                // Buat efek hati untuk pesan tertentu
+                if (currentMessageIndex === 4) {
+                    createHearts();
+                }
+            } else {
+                // Reset setelah pesan terakhir
+                currentMessageIndex = 0;
+                letterText.textContent = messages[0];
+                welcomeScreen.classList.remove('hidden');
+                responseScreen.classList.add('hidden');
+                bgMusic.pause();
+            }
+        });
+        
+        // Fungsi untuk menampilkan respons
+        function showResponse() {
+            welcomeScreen.classList.add('hidden');
+            responseScreen.classList.remove('hidden');
+            
+            // Mulai memutar musik
+            bgMusic.play();
+            
+            // Reset pesan ke awal
+            currentMessageIndex = 0;
+            letterText.textContent = messages[0];
+        }
+    </script>
+</body>
+</html>
